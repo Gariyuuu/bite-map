@@ -10,19 +10,32 @@ export function MobileNav() {
   const items = NAV_ITEMS.filter((i) => i.mobile);
 
   return (
-    <nav className="glass-panel fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-2xl py-2 shadow-lg md:hidden">
+    /* the bottom offset clears the home indicator on gesture-nav phones */
+    <nav
+      aria-label="Primary"
+      className="glass-panel fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-stretch justify-around rounded-2xl py-1.5 shadow-lg md:hidden"
+    >
       {items.map((item) => {
         const active = pathname === item.href || pathname.startsWith(item.href + "/");
         return (
           <Link
             key={item.href}
             href={item.href}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-medium",
+              "pressable relative flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[11px] font-medium",
               active ? "text-accent" : "text-muted-foreground"
             )}
           >
-            <item.icon className={cn("size-5", active && "fill-accent/20")} />
+            {/* the active tab is marked by a rail, not by colour alone */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute -top-0.5 h-[2px] w-7 rounded-full bg-accent transition-[opacity,transform] duration-[var(--brand-dur-base)] ease-[var(--brand-ease-out)] motion-reduce:transition-none",
+                active ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+              )}
+            />
+            <item.icon className="size-5" aria-hidden="true" />
             {item.label === "Photo Journal" ? "Photos" : item.label}
           </Link>
         );

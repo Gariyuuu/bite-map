@@ -4,6 +4,7 @@ import { buildSlides } from "@/lib/year-in-food-slides";
 import { SlidePresentation } from "@/components/year-in-food/slide-presentation";
 import { DATABASE_ENABLED } from "@/db";
 import Link from "next/link";
+import { UtensilsCrossed } from "lucide-react";
 
 export default async function YearInFoodPage({ searchParams }: { searchParams: Promise<{ year?: string }> }) {
   const { year: yearParam } = await searchParams;
@@ -14,7 +15,7 @@ export default async function YearInFoodPage({ searchParams }: { searchParams: P
   if (!stats?.hasData) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 p-6 text-center">
-        <span className="text-4xl">🍽️</span>
+        <UtensilsCrossed className="size-10 text-accent" strokeWidth={1.25} aria-hidden="true" />
         <h1 className="text-xl font-semibold">No food year to look back on yet</h1>
         <p className="max-w-sm text-sm text-muted-foreground">
           {DATABASE_ENABLED

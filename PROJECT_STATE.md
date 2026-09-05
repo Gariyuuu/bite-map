@@ -2,7 +2,8 @@
 
 > Exact state of development at a single moment. Rewritten each sync, not appended to.
 
-- **Audit timestamp:** 2026-08-17 (repo-memory init sweep)
+- **Audit timestamp:** 2026-09-04 (`/overhaul` W10 visual polish pass; prior sweep
+  2026-08-17 repo-memory init)
 - **Branch:** `main`
 - **Latest commit:** `c6d81c4` — "Wrap query-layer reads in safeQuery to prevent Neon
   errors from 500ing pages" (2026-08-11, Gary Wang)
@@ -75,3 +76,16 @@ None made — this pass only wrote documentation, no code or config changes.
   trusting that the tree is in a fully green state.
 - Vercel Preview/Production env var configuration was not checked against `.env.example`
   — worth confirming directly in the Vercel dashboard if a deploy issue ever comes up.
+
+
+---
+
+## 2026-09-04 — visual polish pass (`/overhaul` W10)
+
+Presentation-only pass. No change to the data layer, auth, providers, Server Actions or
+`src/proxy.ts`; `T-001`–`T-004` are all still open exactly as recorded above. The shared
+brand layer (`src/app/brand.css`) was installed, the app gained the OG/Twitter/icon
+surfaces it never had, restaurant photos moved into reserved-ratio boxes, emoji were
+removed from interface roles, and the bottom nav gained safe-area padding and 44px
+targets. Full detail in `SESSION_LOG.md` and `UI_SYSTEM.md`. `tsc`, `eslint` and
+`npm run build` all clean at the end of the pass.

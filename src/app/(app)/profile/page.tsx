@@ -7,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STAT_LABELS = [
@@ -66,7 +67,7 @@ export default async function ProfilePage() {
       )}
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-muted-foreground">Cuisine Passport</h2>
+        <h2 className="meta text-muted-foreground">Cuisine Passport</h2>
         {cuisines.length === 0 && (
           <Card className="border-dashed p-4 text-sm text-muted-foreground">
             Log a few visits to start filling in your cuisine passport.
@@ -92,7 +93,7 @@ export default async function ProfilePage() {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-muted-foreground">Achievements</h2>
+          <h2 className="meta text-muted-foreground">Achievements</h2>
           <span className="text-xs text-muted-foreground">
             {unlockedCount}/{achievementStatus.length} unlocked
           </span>
@@ -113,7 +114,10 @@ export default async function ProfilePage() {
 
       <Card className="flex items-center justify-between bg-gradient-to-br from-rose-500 to-orange-400 p-4 text-white">
         <div>
-          <p className="font-medium">🍽️ Year in Food {new Date().getFullYear()}</p>
+          <p className="flex items-center gap-1.5 font-medium">
+            <UtensilsCrossed className="size-4 text-accent" aria-hidden="true" />
+            Year in Food {new Date().getFullYear()}
+          </p>
           <p className="text-xs text-white/80">A Spotify-Wrapped-style look back at your year of eating.</p>
         </div>
         <Link href="/year-in-food" className="text-sm font-medium underline">

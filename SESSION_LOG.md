@@ -2,6 +2,43 @@
 
 > Append-only. Newest entry at the top. Never rewrite past entries.
 
+## 2026-09-04 — `/overhaul` W10 premium polish pass
+
+- **Account / agent:** Claude (`/overhaul`, W10 personal-brand group)
+- **Goal:** UI/interaction polish only — no data layer, auth, provider, or Server Action
+  logic touched. `safeQuery()` boundaries, `DATABASE_ENABLED` gates and `src/proxy.ts`
+  are all untouched (see the DO-NOT-CHANGE table in `CLAUDE.md`).
+- **What changed:**
+  - Installed the portfolio-wide brand layer `src/app/brand.css` (imported *after*
+    `design-system/master.css`, so it composes on top) plus `src/lib/motion/tokens.ts`.
+    It reads MASTER's `--radius-*` ramp, namespaces its motion tokens `--brand-*`,
+    enumerates every transition (MASTER's G10 rule) and emits no `--space-*` tokens.
+  - **Shared-link surfaces the app never had:** `src/app/icon.svg`,
+    `src/app/opengraph-image.tsx`, `src/app/twitter-image.tsx`, plus `metadataBase`,
+    `openGraph`/`twitter` metadata, a title template and `viewportFit: "cover"`.
+    Verified by fetching `/opengraph-image` from a production build (200, 49 KB PNG).
+  - Restaurant cards moved onto the brand media system: a reserved 3:2 box instead of a
+    fixed `h-40`, so a slow photo can no longer shift the row it sits in.
+  - Dashboard rebuilt on the hero composition (`.meta` eyebrow → 3xl/4xl title → capped
+    subhead), stat tiles use tabular figures and `.meta` labels, quick-action tiles share
+    one card treatment with an arrow affordance.
+  - Bottom nav: `env(safe-area-inset-bottom)` offset, 44px minimum targets, and an active
+    rail so the current tab is not signalled by colour alone.
+  - **Emoji removed from interface roles:** `🔥` section heading, `🍽️` on the profile and
+    Year-in-Food pages, replaced with Lucide (`Flame`, `UtensilsCrossed`). `SectionRow`
+    now takes an optional `icon` prop so headings never reach for emoji again.
+  - Intro splash is now dismissible by keyboard (any key/pointer) and has a real focusable
+    "Skip intro" button.
+  - Card edges de-duplicated: shadcn `Card` draws its edge with `ring-1` and `.brand-card`
+    draws a real border, so brand cards carry `ring-0` and show one edge, not two.
+  - Star ratings got `role="img"` + an accessible label; decorative icons got `aria-hidden`.
+- **Verification:** `npx tsc --noEmit` clean · `npx eslint .` clean · `npm run build`
+  clean. Screenshot-checked at 1440×900 and 390×844 on `/`, `/discover`, `/map`,
+  `/journal`, `/photo-journal`, `/profile`, `/collections` — 0 console errors and 0px
+  horizontal overflow on every one.
+- **Not done / still open:** `T-001` (shared-wishlist authorization) is untouched — it is
+  a security task, out of scope for a visual pass.
+
 ## 2026-08-17 (no time recorded)
 
 - **Account / agent:** Claude (repo-memory init sweep, batch job — account unspecified)

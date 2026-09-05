@@ -106,7 +106,8 @@ export default function UpdatesPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-4">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Patch Notes</h1>
+        <p className="meta text-accent">What&rsquo;s new</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Patch Notes</h1>
         <p className="text-sm text-muted-foreground">What&apos;s new in Bite Map.</p>
       </div>
       <PatchTimeline releases={PATCH_NOTES} />

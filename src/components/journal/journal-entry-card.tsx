@@ -7,9 +7,14 @@ function StarRow({ rating }: { rating: number | null }) {
   if (rating == null) return null;
   const filled = Math.round(rating / 2);
   return (
-    <div className="flex gap-0.5 text-amber-500">
+    // the numeric rating is the accessible value; the stars are its picture
+    <div className="flex gap-0.5 text-amber-500" role="img" aria-label={`${filled} out of 5`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <Star key={i} className={i < filled ? "size-3.5 fill-current" : "size-3.5 text-muted-foreground/30"} />
+        <Star
+          key={i}
+          aria-hidden="true"
+          className={i < filled ? "size-3.5 fill-current" : "size-3.5 text-muted-foreground/30"}
+        />
       ))}
     </div>
   );
@@ -19,18 +24,25 @@ export function JournalEntryCard({ entry }: { entry: JournalEntryData }) {
   const date = new Date(entry.visit?.visitedAt ?? entry.createdAt);
 
   return (
-    <div className="flex gap-4 rounded-3xl border border-[var(--journal-accent)]/20 bg-card p-4 shadow-sm">
-      <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-muted sm:size-24">
+    <div
+      className="brand-card group flex gap-4 p-4 shadow-[var(--elev-1)]"
+      style={{ "--brand-card-border": "color-mix(in oklch, var(--journal-accent) 20%, transparent)" } as React.CSSProperties}
+    >
+      <div className="media media-1x1 media-zoom size-20 shrink-0 sm:size-24">
         {entry.restaurant?.heroPhotoUrl && (
           <Image src={entry.restaurant.heroPhotoUrl} alt={entry.restaurant.name} fill className="object-cover" />
         )}
       </div>
       <div className="min-w-0 flex-1 space-y-1">
-        <p className="text-xs font-medium uppercase tracking-wide text-[var(--journal-accent)]">
+        <p className="meta text-[var(--journal-accent)]">
           {date.toLocaleDateString("en-US", { month: "long", day: "numeric" })}
         </p>
         {entry.restaurant ? (
-          <Link href={`/restaurant/${encodeURIComponent(entry.restaurant.id)}`} className="font-serif text-lg font-semibold hover:underline">
+          <Link
+            href={`/restaurant/${encodeURIComponent(entry.restaurant.id)}`}
+            className="u-link font-serif text-lg font-semibold"
+            style={{ "--brand-accent": "var(--journal-accent)" } as React.CSSProperties}
+          >
             {entry.restaurant.name}
           </Link>
         ) : (
@@ -42,7 +54,7 @@ export function JournalEntryCard({ entry }: { entry: JournalEntryData }) {
         )}
         {entry.body && <p className="text-sm text-foreground/80">{entry.body}</p>}
         {entry.visit?.costTotal != null && (
-          <p className="text-xs text-muted-foreground">Total: ${entry.visit.costTotal.toFixed(0)}</p>
+          <p className="meta-md text-xs text-muted-foreground">Total: ${entry.visit.costTotal.toFixed(0)}</p>
         )}
       </div>
     </div>

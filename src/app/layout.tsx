@@ -18,14 +18,39 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://bite-map.vercel.app";
+const SITE_DESCRIPTION =
+  "Discover restaurants, track everywhere you've eaten, and journal food memories with the people you eat with.";
+
 export const metadata: Metadata = {
-  title: "Bite Map — Your Food Exploration OS",
-  description:
-    "Discover restaurants, track everywhere you've eaten, and journal food memories with the people you eat with.",
+  // metadataBase feeds every OG/Twitter preview URL — without it the shared
+  // card resolves against whatever host rendered the page.
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Bite Map — Your Food Exploration OS", template: "%s · Bite Map" },
+  description: SITE_DESCRIPTION,
+  applicationName: "Bite Map",
+  authors: [{ name: "Gary Wang" }],
+  creator: "Gary Wang",
   manifest: "/manifest.webmanifest",
+  // opengraph-image.tsx / twitter-image.tsx in this directory fill in the images.
+  openGraph: {
+    type: "website",
+    siteName: "Bite Map",
+    title: "Bite Map — Your Food Exploration OS",
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bite Map — Your Food Exploration OS",
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
+  // lets the floating bottom nav sit correctly against the home indicator
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fefefe" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },

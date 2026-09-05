@@ -15,18 +15,19 @@ export default async function PhotoJournalPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-4">
       <div className="space-y-1">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">Photo Journal</h1>
+        <p className="meta text-accent">Memories</p>
+        <h1 className="mt-2 font-serif text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Photo Journal</h1>
         <p className="text-sm text-muted-foreground">A scrapbook of everywhere you&apos;ve eaten.</p>
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-muted-foreground">Start a board</h2>
+        <h2 className="meta text-muted-foreground">Start a board</h2>
         <TemplateGallery />
       </section>
 
       {boards.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-muted-foreground">Your boards</h2>
+          <h2 className="meta text-muted-foreground">Your boards</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {boards.map((b) => (
               <Link key={b.id} href={`/photo-journal/${b.id}`}>
@@ -46,7 +47,7 @@ export default async function PhotoJournalPage() {
       )}
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-muted-foreground">Memory Map</h2>
+        <h2 className="meta text-muted-foreground">Memory Map</h2>
         {!DATABASE_ENABLED && (
           <Card className="border-dashed p-4 text-sm text-muted-foreground">
             Connect a database and log a few visits to fill this scrapbook with real memories.

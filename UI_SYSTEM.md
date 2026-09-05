@@ -136,3 +136,41 @@ Not documented in the repo — [Unknown].
 
 None found in this pass beyond what's already self-documented in `src/app/globals.css`'s inline
 comments about palette override ordering.
+
+
+---
+
+## Shared brand layer (added 2026-09-04, `/overhaul` W10)
+
+`src/app/brand.css` is the **portfolio-wide** craft layer shared by every personal-brand
+project (portfolio/garywng.com, atlasyuu, helm, fitdrop, together-wellness, …), so the
+surfaces read as one person's work. It is imported from `globals.css` **after**
+`design-system/master.css` and composes with it rather than competing:
+
+- radius is **read** from MASTER's `--radius-*` ramp, never redeclared;
+- motion tokens are namespaced `--brand-dur-*` / `--brand-ease-*`, so MASTER's
+  `--duration` / `--ease` stay authoritative for ordinary UI state changes;
+- every transition enumerates its properties (MASTER's G10 rule) — no `transition-all`;
+- it emits no `--space-*` tokens and never declares `:focus-visible` (MASTER owns both);
+- it carries **no hue** — Bite Map's 8 `data-palette` themes are unaffected.
+
+| Concern | API |
+|---|---|
+| Elevation | `--elev-1/2/3` |
+| Metadata voice | `.meta`, `.meta-md`, `.tnum` — mono, uppercase, tabular, at MASTER's 12px floor |
+| Cards | `.brand-card` + `.brand-card-interactive` (2px lift, firmer border, `--elev-2`) |
+| Photography | `.media` + `.media-16x9/3x2/1x1/…` + `.media-zoom` (1.04 push-in; the frame never moves) |
+| Links | `.u-link` — accent underline drawn left→right |
+| Controls | `.pressable` — 0.97 press acknowledgement inside 120ms |
+| Entrance | `.brand-rise`, staggered with `--i` |
+| Misc | `.rule`, `.status-dot`, `.brand-scroll`, `.safe-bottom` |
+
+### House rules this pass established
+
+- **Page header composition:** `.meta` eyebrow → `text-3xl md:text-4xl tracking-[-0.02em]`
+  title → subhead → at most one primary CTA.
+- **Section labels use `.meta`**, never a hand-rolled `text-sm font-semibold text-muted-foreground`.
+- **No emoji in interface roles.** `SectionRow` takes a Lucide `icon` prop instead.
+- **shadcn `Card` + `.brand-card` ⇒ add `ring-0`.** Card's `ring-1` and the brand border
+  are two coincident 1px edges otherwise.
+- **Active nav state is a rail,** not colour alone.

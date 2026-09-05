@@ -24,7 +24,16 @@ export function IntroSplash() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(true);
     const timer = setTimeout(() => setVisible(false), 2200);
-    return () => clearTimeout(timer);
+    // Any key or pointer press skips it — a splash you cannot dismiss from the
+    // keyboard is a wait, not an entrance.
+    const skip = () => setVisible(false);
+    window.addEventListener("keydown", skip);
+    window.addEventListener("pointerdown", skip);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", skip);
+      window.removeEventListener("pointerdown", skip);
+    };
   }, []);
 
   return (
@@ -36,6 +45,7 @@ export function IntroSplash() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
           onClick={() => setVisible(false)}
+          aria-label="Bite Map"
           className="fixed inset-0 z-[200] flex cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden bg-[#0a0a0a]"
         >
           <motion.div
@@ -74,6 +84,18 @@ export function IntroSplash() {
           >
             Your food exploration operating system
           </motion.p>
+
+          {/* a real focusable control, so the splash is dismissible without a mouse */}
+          <motion.button
+            type="button"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.1, duration: 0.4 }}
+            onClick={() => setVisible(false)}
+            className="meta pressable relative mt-4 rounded-full px-3 py-2 text-white/50 hover:text-white"
+          >
+            Skip intro
+          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>

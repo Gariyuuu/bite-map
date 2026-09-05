@@ -18,7 +18,8 @@ export default async function JournalPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-4">
       <div className="space-y-1">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">Food Journal</h1>
+        <p className="meta text-accent">Memories</p>
+        <h1 className="mt-2 font-serif text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Food Journal</h1>
         <p className="text-sm text-muted-foreground">Every meal, memory, and note — in order.</p>
       </div>
 
@@ -37,7 +38,7 @@ export default async function JournalPage() {
 
       {Array.from(groups.entries()).map(([month, monthEntries]) => (
         <section key={month} className="space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{month}</h2>
+          <h2 className="meta text-muted-foreground">{month}</h2>
           <div className="space-y-3">
             {monthEntries.map((entry) => (
               <JournalEntryCard key={entry.id} entry={entry} />

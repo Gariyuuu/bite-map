@@ -24,7 +24,8 @@ export default async function CollectionsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-4">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Collections</h1>
+        <p className="meta text-accent">Saved</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Collections</h1>
         <p className="text-sm text-muted-foreground">Your custom lists, plus curated picks generated for you.</p>
       </div>
 
@@ -65,7 +66,7 @@ export default async function CollectionsPage() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-muted-foreground">Curated for you</h2>
+        <h2 className="meta text-muted-foreground">Curated for you</h2>
         <div className="flex flex-wrap gap-2">
           {CURATED_EXAMPLES.map((c) => (
             <Badge key={c} variant="outline" className="cursor-not-allowed px-3 py-1.5 text-xs opacity-70">

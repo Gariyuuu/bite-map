@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Navigation } from "lucide-react";
+import { Flame, Navigation } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "@/components/shared/location-provider";
@@ -65,17 +65,23 @@ export default function DiscoverPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Discover</h1>
-        <p className="text-sm text-muted-foreground">
+      <header className="brand-rise">
+        <p className="meta text-accent">Explore</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Discover</h1>
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-1 text-sm text-muted-foreground">
           Restaurants near {location.label}
           {location.status === "unset" && (
-            <Button variant="link" size="sm" className="h-auto p-0 pl-1 text-xs" onClick={location.ensureConsent}>
-              <Navigation className="size-3" /> use my location
+            <Button
+              variant="link"
+              size="sm"
+              className="pressable h-auto p-0 text-xs text-accent underline-offset-4 hover:underline"
+              onClick={location.ensureConsent}
+            >
+              <Navigation className="size-3" aria-hidden="true" /> Use my location
             </Button>
           )}
         </p>
-      </div>
+      </header>
 
       <Input
         placeholder="Search restaurants, cuisines, neighborhoods..."
@@ -101,14 +107,14 @@ export default function DiscoverPage() {
         <>
           {!hasActiveFilters && !search && (
             <div className="space-y-6">
-              <SectionRow title="🔥 Trending Near You" restaurants={trending} />
+              <SectionRow title="Trending Near You" icon={Flame} restaurants={trending} />
               <SectionRow title="You Haven't Tried This" restaurants={havenTried} />
               <SectionRow title="Highly Rated" restaurants={highlyRated} />
             </div>
           )}
 
           <section className="space-y-2">
-            <h2 className="px-1 text-sm font-semibold text-muted-foreground">
+            <h2 className="meta px-1 text-muted-foreground">
               {hasActiveFilters || search ? "Results" : "All Nearby"}
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
